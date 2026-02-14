@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3 uid="uid://gj_main001"]
+
+[ext_resource type="Script" path="res://scripts/HitStop.cs" id="1_hitstop"]
+[ext_resource type="PackedScene" uid="uid://gj_player001" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://gj_enemy001" path="res://scenes/Enemy.tscn" id="3_enemy"]
+
+[node name="Main" type="Node2D"]
+
+[node name="HitStop" type="Node" parent="."]
+script = ExtResource("1_hitstop")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(640, 360)
+
+[node name="Enemy1" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(200, 200)
+
+[node name="Enemy2" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(1000, 150)
+
+[node name="Enemy3" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(300, 600)
+
+[node name="Enemy4" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(1100, 500)
+
+[node name="Enemy5" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(800, 600)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="InstructionLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 80.0
+text = "WASD: Move | Left Click / Space: Shoot
+Feel the JUICE! Screen shake, hit stop, knockback, particles, damage numbers!"
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 300.0
+offset_bottom = 110.0
+text = "Score: 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 300.0
+offset_bottom = 140.0
+text = "HP: 100"

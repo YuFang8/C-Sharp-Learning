@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://lesson14main"]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(400, 300)
+script = ExtResource("1_player")
+
+[node name="ColorRect" type="ColorRect" parent="Player"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.267, 0.533, 1, 1)

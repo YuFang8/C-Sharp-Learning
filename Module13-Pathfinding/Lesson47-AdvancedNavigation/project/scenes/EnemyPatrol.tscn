@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://pf_patrol001"]
+
+[ext_resource type="Script" path="res://scripts/EnemyPatrol.cs" id="1_patrol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_patrol"]
+size = Vector2(24, 24)
+
+[node name="EnemyPatrol" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_patrol")
+PatrolSpeed = 80.0
+ChaseSpeed = 160.0
+DetectionRange = 200.0
+Waypoints = PackedVector2Array(100, 100, 400, 100, 400, 300, 100, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_patrol")
+
+[node name="Sprite" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.8, 0.1, 1)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 4.0
+target_desired_distance = 10.0

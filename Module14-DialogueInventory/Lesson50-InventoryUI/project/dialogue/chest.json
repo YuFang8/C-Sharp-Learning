@@ -1,0 +1,31 @@
+{
+    "dialogue_id": "chest",
+    "nodes": {
+        "start": {
+            "speaker": "",
+            "text": "You found a wooden chest! It appears to be unlocked.",
+            "choices": [
+                {
+                    "text": "Open the chest.",
+                    "next": "open"
+                },
+                {
+                    "text": "Leave it alone.",
+                    "next": "end"
+                }
+            ]
+        },
+        "open": {
+            "speaker": "",
+            "text": "Inside you find a leather armor and an emerald!",
+            "action": "give_item:leather_armor",
+            "next": "open2"
+        },
+        "open2": {
+            "speaker": "",
+            "text": "You also pocket the emerald.",
+            "action": "give_item:emerald",
+            "next": "end"
+        }
+    }
+}

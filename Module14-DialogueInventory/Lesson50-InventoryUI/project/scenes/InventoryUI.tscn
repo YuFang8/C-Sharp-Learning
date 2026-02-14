@@ -1,0 +1,112 @@
+[gd_scene load_steps=2 format=3 uid="uid://di_inventoryui001"]
+
+[ext_resource type="Script" path="res://scripts/InventoryUI.cs" id="1_invui"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+layer = 11
+script = ExtResource("1_invui")
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -200.0
+offset_right = 260.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainPanel/MarginContainer/VBox"]
+layout_mode = 2
+text = "Inventory (I to close)"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="HSeparator" type="HSeparator" parent="MainPanel/MarginContainer/VBox"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="MainPanel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="InventoryGrid" type="GridContainer" parent="MainPanel/MarginContainer/VBox/HBox"]
+layout_mode = 2
+columns = 4
+
+[node name="EquipPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/VBox/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 0)
+
+[node name="EquipTitle" type="Label" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel"]
+layout_mode = 2
+text = "Equipment"
+horizontal_alignment = 1
+
+[node name="WeaponSlot" type="PanelContainer" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+
+[node name="WeaponColor" type="ColorRect" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/WeaponSlot"]
+layout_mode = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="WeaponLabel" type="Label" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/WeaponSlot"]
+layout_mode = 2
+text = "[Weapon]"
+horizontal_alignment = 1
+
+[node name="ArmorSlot" type="PanelContainer" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+
+[node name="ArmorColor" type="ColorRect" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/ArmorSlot"]
+layout_mode = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="ArmorLabel" type="Label" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/ArmorSlot"]
+layout_mode = 2
+text = "[Armor]"
+horizontal_alignment = 1
+
+[node name="AccessorySlot" type="PanelContainer" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+
+[node name="AccessoryColor" type="ColorRect" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/AccessorySlot"]
+layout_mode = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="AccessoryLabel" type="Label" parent="MainPanel/MarginContainer/VBox/HBox/EquipPanel/AccessorySlot"]
+layout_mode = 2
+text = "[Accessory]"
+horizontal_alignment = 1
+
+[node name="TooltipPanel" type="PanelContainer" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 250.0
+offset_bottom = 100.0
+
+[node name="MarginContainer" type="MarginContainer" parent="TooltipPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="TooltipLabel" type="Label" parent="TooltipPanel/MarginContainer"]
+layout_mode = 2
+text = "Tooltip text"

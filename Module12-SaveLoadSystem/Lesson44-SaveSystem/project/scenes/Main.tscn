@@ -1,0 +1,133 @@
+[gd_scene load_steps=4 format=3 uid="uid://sl_main001"]
+
+[ext_resource type="Script" path="res://scripts/Main.cs" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://sl_player001" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://sl_collect001" path="res://scenes/Collectible.tscn" id="3_collect"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.12, 0.12, 0.18, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(640, 360)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(200, 150)
+ItemId = "coin_1"
+PointValue = 50
+
+[node name="Coin2" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(400, 300)
+ItemId = "coin_2"
+PointValue = 50
+
+[node name="Coin3" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(800, 200)
+ItemId = "coin_3"
+PointValue = 100
+
+[node name="Coin4" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(600, 500)
+ItemId = "coin_4"
+PointValue = 50
+
+[node name="Coin5" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(1000, 400)
+ItemId = "coin_5"
+PointValue = 100
+
+[node name="Coin6" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(300, 600)
+ItemId = "coin_6"
+PointValue = 50
+
+[node name="Coin7" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(900, 550)
+ItemId = "coin_7"
+PointValue = 100
+
+[node name="Coin8" parent="Items" instance=ExtResource("3_collect")]
+position = Vector2(150, 400)
+ItemId = "coin_8"
+PointValue = 50
+
+[node name="AutoSaveTimer" type="Timer" parent="."]
+wait_time = 30.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 50.0
+text = "Score: 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 80.0
+text = "HP: 100/100"
+
+[node name="SavePanel" type="VBoxContainer" parent="UI"]
+offset_left = 900.0
+offset_top = 20.0
+offset_right = 1260.0
+offset_bottom = 300.0
+
+[node name="Title" type="Label" parent="UI/SavePanel"]
+text = "-- Save / Load --"
+horizontal_alignment = 1
+
+[node name="Slot1Row" type="HBoxContainer" parent="UI/SavePanel"]
+
+[node name="SlotLabel1" type="Label" parent="UI/SavePanel/Slot1Row"]
+custom_minimum_size = Vector2(180, 0)
+text = "Slot 1: Empty"
+
+[node name="SaveSlot1" type="Button" parent="UI/SavePanel/Slot1Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Save"
+
+[node name="LoadSlot1" type="Button" parent="UI/SavePanel/Slot1Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Load"
+
+[node name="Slot2Row" type="HBoxContainer" parent="UI/SavePanel"]
+
+[node name="SlotLabel2" type="Label" parent="UI/SavePanel/Slot2Row"]
+custom_minimum_size = Vector2(180, 0)
+text = "Slot 2: Empty"
+
+[node name="SaveSlot2" type="Button" parent="UI/SavePanel/Slot2Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Save"
+
+[node name="LoadSlot2" type="Button" parent="UI/SavePanel/Slot2Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Load"
+
+[node name="Slot3Row" type="HBoxContainer" parent="UI/SavePanel"]
+
+[node name="SlotLabel3" type="Label" parent="UI/SavePanel/Slot3Row"]
+custom_minimum_size = Vector2(180, 0)
+text = "Slot 3: Empty"
+
+[node name="SaveSlot3" type="Button" parent="UI/SavePanel/Slot3Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Save"
+
+[node name="LoadSlot3" type="Button" parent="UI/SavePanel/Slot3Row"]
+custom_minimum_size = Vector2(70, 0)
+text = "Load"
+
+[node name="NewGame" type="Button" parent="UI/SavePanel"]
+custom_minimum_size = Vector2(0, 30)
+text = "New Game"

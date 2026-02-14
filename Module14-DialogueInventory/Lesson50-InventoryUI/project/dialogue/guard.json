@@ -1,0 +1,58 @@
+{
+    "dialogue_id": "guard",
+    "nodes": {
+        "start": {
+            "speaker": "Guard",
+            "text": "Halt! State your business in this village.",
+            "choices": [
+                {
+                    "text": "I am just passing through.",
+                    "next": "passing_through"
+                },
+                {
+                    "text": "I am an adventurer looking for work.",
+                    "next": "adventurer"
+                },
+                {
+                    "text": "None of your business.",
+                    "next": "rude_response"
+                }
+            ]
+        },
+        "passing_through": {
+            "speaker": "Guard",
+            "text": "Very well. Keep your nose clean and you will have no trouble here. The merchant down the road might have supplies you need.",
+            "next": "end"
+        },
+        "adventurer": {
+            "speaker": "Guard",
+            "text": "An adventurer, eh? We could use someone like you. Monsters have been coming from the forest at night. The village elder might have a job for you.",
+            "choices": [
+                {
+                    "text": "Where can I find the elder?",
+                    "next": "elder_location"
+                },
+                {
+                    "text": "What kind of monsters?",
+                    "next": "monster_info"
+                }
+            ]
+        },
+        "elder_location": {
+            "speaker": "Guard",
+            "text": "The elder lives in the large house at the north end of the village. You cannot miss it. Here, take some gold for the road.",
+            "action": "give_item:gold_coin",
+            "next": "end"
+        },
+        "monster_info": {
+            "speaker": "Guard",
+            "text": "Mostly shadow wolves and the occasional troll. Nothing a seasoned fighter cannot handle, but they come in packs. Be prepared.",
+            "next": "end"
+        },
+        "rude_response": {
+            "speaker": "Guard",
+            "text": "Watch your tone, stranger. I will be keeping an eye on you.",
+            "next": "end"
+        }
+    }
+}

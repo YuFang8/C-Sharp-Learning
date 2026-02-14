@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3 uid="uid://lesson17main"]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(800, 20)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(400, 400)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="ColorRect" type="ColorRect" parent="Player"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.267, 0.533, 1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(400, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_left = -400.0
+offset_top = -10.0
+offset_right = 400.0
+offset_bottom = 10.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(250, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.2, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Platform1"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(550, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.2, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Platform2"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 40.0
+text = "A/D = Move | Space = Jump | Watch the color change by state"

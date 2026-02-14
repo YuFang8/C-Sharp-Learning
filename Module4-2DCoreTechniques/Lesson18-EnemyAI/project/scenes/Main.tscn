@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://lesson18main"]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="Script" path="res://scripts/PatrolEnemy.cs" id="2_patrol"]
+[ext_resource type="Script" path="res://scripts/ChaseEnemy.cs" id="3_chase"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(24, 24)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(400, 300)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="ColorRect" type="ColorRect" parent="Player"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.267, 0.533, 1, 1)
+
+[node name="PatrolEnemy" type="CharacterBody2D" parent="."]
+position = Vector2(200, 150)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_patrol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PatrolEnemy"]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="ColorRect" type="ColorRect" parent="PatrolEnemy"]
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="ChaseEnemy" type="CharacterBody2D" parent="."]
+position = Vector2(600, 450)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_chase")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaseEnemy"]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="ColorRect" type="ColorRect" parent="ChaseEnemy"]
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+color = Color(1, 0.6, 0.1, 1)
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 50.0
+text = "WASD/Arrows = Move | Red = Patrol enemy | Orange = Chase enemy
+Get near the orange enemy to see it chase you!"

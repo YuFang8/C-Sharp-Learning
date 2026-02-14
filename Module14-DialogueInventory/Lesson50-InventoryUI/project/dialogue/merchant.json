@@ -1,0 +1,65 @@
+{
+    "dialogue_id": "merchant",
+    "nodes": {
+        "start": {
+            "speaker": "Merchant",
+            "text": "Welcome, traveler! I have all sorts of goods for sale. What can I do for you?",
+            "choices": [
+                {
+                    "text": "What do you have for sale?",
+                    "next": "show_wares"
+                },
+                {
+                    "text": "Can you tell me about this area?",
+                    "next": "area_info"
+                },
+                {
+                    "text": "Nothing right now. Goodbye.",
+                    "next": "farewell"
+                }
+            ]
+        },
+        "show_wares": {
+            "speaker": "Merchant",
+            "text": "I have potions, swords, and some rare gems. Here, take a sample health potion on the house!",
+            "action": "give_item:health_potion",
+            "next": "after_gift"
+        },
+        "after_gift": {
+            "speaker": "Merchant",
+            "text": "Come back anytime you need supplies. Stay safe out there!",
+            "next": "end"
+        },
+        "area_info": {
+            "speaker": "Merchant",
+            "text": "This village is on the edge of the Dark Forest. Dangerous creatures lurk beyond the tree line. Many adventurers pass through here to stock up before heading in.",
+            "choices": [
+                {
+                    "text": "Sounds dangerous. I will be careful.",
+                    "next": "careful_response"
+                },
+                {
+                    "text": "I am not afraid of anything!",
+                    "next": "brave_response"
+                }
+            ]
+        },
+        "careful_response": {
+            "speaker": "Merchant",
+            "text": "A wise approach. Here, take this ring. It might help protect you.",
+            "action": "give_item:magic_ring",
+            "next": "end"
+        },
+        "brave_response": {
+            "speaker": "Merchant",
+            "text": "Ha! I like your spirit. But bravery without preparation is just foolishness. At least take a sword with you.",
+            "action": "give_item:iron_sword",
+            "next": "end"
+        },
+        "farewell": {
+            "speaker": "Merchant",
+            "text": "Safe travels, friend!",
+            "next": "end"
+        }
+    }
+}

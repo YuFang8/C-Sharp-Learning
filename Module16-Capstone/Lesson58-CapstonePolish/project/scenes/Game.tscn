@@ -1,0 +1,32 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Game.cs" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Slime.tscn" id="3_slime"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Skeleton.tscn" id="4_skeleton"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Ghost.tscn" id="5_ghost"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Boss.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/items/Item.tscn" id="7_item"]
+[ext_resource type="PackedScene" path="res://scenes/UI/HUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/UI/Inventory.tscn" id="9_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/UI/Minimap.tscn" id="10_minimap"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+PlayerScene = ExtResource("2_player")
+SlimeScene = ExtResource("3_slime")
+SkeletonScene = ExtResource("4_skeleton")
+GhostScene = ExtResource("5_ghost")
+BossScene = ExtResource("6_boss")
+ItemScene = ExtResource("7_item")
+
+[node name="DungeonTileMap" type="TileMapLayer" parent="."]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UILayer" instance=ExtResource("8_hud")]
+
+[node name="Inventory" parent="UILayer" instance=ExtResource("9_inventory")]
+
+[node name="Minimap" parent="UILayer" instance=ExtResource("10_minimap")]

@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3 uid="uid://dp_main001"]
+
+[ext_resource type="Script" path="res://scripts/ArenaMain.cs" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://dp_player001" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dp_bullet001" path="res://scenes/Bullet.tscn" id="3_bullet"]
+[ext_resource type="PackedScene" uid="uid://dp_chaser001" path="res://scenes/EnemyChaser.tscn" id="4_chaser"]
+[ext_resource type="PackedScene" uid="uid://dp_strafer001" path="res://scenes/EnemyStrafer.tscn" id="5_strafer"]
+[ext_resource type="PackedScene" uid="uid://dp_turret001" path="res://scenes/EnemyTurret.tscn" id="6_turret"]
+[ext_resource type="Script" path="res://scripts/HUD.cs" id="7_hud"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+BulletScene = ExtResource("3_bullet")
+ChaserScene = ExtResource("4_chaser")
+StraferScene = ExtResource("5_strafer")
+TurretScene = ExtResource("6_turret")
+SpawnInterval = 2.0
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(640, 360)
+
+[node name="BulletContainer" type="Node2D" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="HUD" type="CanvasLayer" parent="." groups=["HUD"]]
+script = ExtResource("7_hud")
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 50.0
+text = "Score: 0"
+
+[node name="WaveLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 80.0
+text = "Wave: 1"
+
+[node name="HealthLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 300.0
+offset_bottom = 110.0
+text = "HP: 100/100"
+
+[node name="GameOverLabel" type="Label" parent="HUD"]
+offset_left = 400.0
+offset_top = 300.0
+offset_right = 880.0
+offset_bottom = 350.0
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="UndoLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 680.0
+offset_right = 500.0
+offset_bottom = 710.0
+text = "Undo"

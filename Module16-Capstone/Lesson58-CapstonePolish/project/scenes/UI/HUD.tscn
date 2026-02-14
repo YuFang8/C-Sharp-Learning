@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/HUDController.cs" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 600.0
+offset_bottom = 40.0
+theme_override_constants/separation = 20
+
+[node name="HPLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+text = "HP: 100/100"
+
+[node name="HPBar" type="ProgressBar" parent="TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 20)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="FloorLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+text = "Floor: 1"
+
+[node name="GoldLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+text = "Gold: 0"
+
+[node name="KeysLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+text = "Keys: 0"

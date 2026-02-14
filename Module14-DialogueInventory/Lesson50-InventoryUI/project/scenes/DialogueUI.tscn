@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://di_dialogueui001"]
+
+[ext_resource type="Script" path="res://scripts/DialogueUI.cs" id="1_dui"]
+
+[node name="DialogueUI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_dui")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -220.0
+offset_right = -100.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="Panel/MarginContainer/VBox"]
+layout_mode = 2
+text = "Speaker"
+theme_override_font_sizes/font_size = 20
+
+[node name="TextLabel" type="RichTextLabel" parent="Panel/MarginContainer/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+text = "Dialogue text goes here."
+fit_content = true
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBox"]
+layout_mode = 2
